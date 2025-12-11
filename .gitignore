@@ -1,0 +1,16 @@
+# Binaries
+teams-pager
+teams-notify
+*.exe
+
+# Environment files
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
