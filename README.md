@@ -1,6 +1,14 @@
-# Microsoft Graph API - Teams Notification & Call Tool
+# Teams Pager
 
 A CLI tool to send notifications to Microsoft Teams channels and initiate voice calls to users via the Microsoft Graph API.
+
+## Why This Exists
+
+This project was created as a cost-effective alternative to PagerDuty. The company didn't have budget for a dedicated paging solution, but we had access to Microsoft Teams. So I built this tool to fill that gap.
+
+The binary is designed to be triggered by monitoring solutions (e.g., Prometheus, Zabbix, Nagios) when an outage is detected or human intervention is required. It sends an alert to a Teams channel and can optionally call on-call engineers directly.
+
+This can definitely be improved, but it worked well for my use case.
 
 ## Features
 
@@ -37,24 +45,24 @@ export SCOPE="custom,scopes,if,needed"
 ## Installation
 
 ```bash
-go build -o teams-notify main.go
+go build -o teams-pager main.go
 ```
 
 ## Usage
 
 ### Send a notification message:
 ```bash
-./teams-notify -title "Alert" -text "Server is down!" -color "FF0000"
+./teams-pager -title "Alert" -text "Server is down!" -color "FF0000"
 ```
 
 ### Send a message with a button:
 ```bash
-./teams-notify -title "New Deployment" -text "Version 1.2.0 deployed" -url "https://example.com" -urlname "View Details"
+./teams-pager -title "New Deployment" -text "Version 1.2.0 deployed" -url "https://example.com" -urlname "View Details"
 ```
 
 ### Send a message and call users:
 ```bash
-./teams-notify -c -username "John Doe,Jane Smith" -userid "user-id-1,user-id-2" -title "Urgent" -text "Critical issue!"
+./teams-pager -c -username "John Doe,Jane Smith" -userid "user-id-1,user-id-2" -title "Urgent" -text "Critical issue!"
 ```
 
 ## Flags
